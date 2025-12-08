@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Route, Router } from '@angular/router';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { AuthModel } from '../../models/auth.model';
 
 @Component({
   selector: 'app-login',
@@ -11,6 +12,8 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 export class LoginComponent {
   constructor(private authService: AuthService, private router: Router) { 
   }
+
+  authModel = new AuthModel();
 
   id: number = 1;
   users: any[] = [];
@@ -67,6 +70,8 @@ export class LoginComponent {
 
   submitFormV2() {
     console.log(this.form.value);
+    localStorage.setItem('token', 'login');
+    return this.router.navigate(['']);
   }
 
   submitForm(data: any) {
